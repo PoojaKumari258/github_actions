@@ -33,3 +33,12 @@ jobs:
 
       - name: Second step
         run: ls        
+  Third-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: First step
+        run: echo "This is the third job"
+
+      - name: Second step
+        run: pwd
