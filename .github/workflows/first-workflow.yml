@@ -17,6 +17,9 @@ jobs:
       - name: Second step
         run: pwd
 
+      - name: List repository files
+        run: ls -la
+
   second-job:
     runs-on: ubuntu-latest
 
