@@ -1,4 +1,4 @@
-name: My First Workflow
+name: Jobs and steps Practice
 on:
   push:
   pull_request: 
@@ -8,6 +8,18 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Print a message
-        run: echo "Hello! My first GitHub Actions workflow."
+      - name: First step
+        run: echo "This is the first job"
   
+      - name: Second step
+        run: pwd
+
+  second-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: First step
+        run: echo "This is the second job"
+
+      - name: Second step
+        run: ls        
