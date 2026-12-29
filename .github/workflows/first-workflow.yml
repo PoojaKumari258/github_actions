@@ -29,6 +29,16 @@ jobs:
       - name: Print environment variable
         run: echo "Hello, $MY_NAME"
 
+      - name: Check GitHub secret
+        env:
+          MY_SECRET: ${{ secrets.MY_SECRET }}  
+        run: |
+          if [ -n "$MY_SECRET" ]; then
+            echo "Secret is available"
+          else
+            echo "Secret is missing"
+          fi      
+
   second-job:
     runs-on: ubuntu-latest
 
