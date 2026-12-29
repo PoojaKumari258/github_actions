@@ -54,6 +54,9 @@ jobs:
       - name: Check commit SHA
         run: echo "Commit ID is ${{ github.sha }}"
 
+      - name: Check wrokflow name
+        run: echo "Workflow name is ${{ github.workflow }}"  
+
   # second-job:
   #   runs-on: ubuntu-latest
 
