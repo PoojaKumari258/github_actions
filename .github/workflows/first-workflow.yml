@@ -70,7 +70,7 @@ jobs:
         run: echo "Repository owner is ${{ github.repository_owner }}"
 
       - name: Check head ref
-        run: echo "Source branch is ${{ github.head_ref }}"
+        run: echo "Source branch is "${{ github.head_ref }}"
 
 
   # second-job:
