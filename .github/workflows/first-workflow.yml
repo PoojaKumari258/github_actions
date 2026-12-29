@@ -6,6 +6,8 @@ on:
 jobs:
   first-job:
     runs-on: ubuntu-latest
+    env:
+      MY_NAME: "GutHub Actions Practice"
 
     steps:
       - name: Checkout repository
@@ -13,6 +15,9 @@ jobs:
 
       - name: First step
         run: echo "This is the first job"
+
+      # - name: Intentionally fail
+      #   run: exit 1  
   
       - name: Second step
         run: pwd
@@ -24,12 +29,65 @@ jobs:
         if: github.event_name == 'push'
         run: echo "This step runs only on push event"  
 
+      - name: Print environment variable
+        run: echo "Hello, $MY_NAME"
+
+      - name: Check GitHub secret
+        env:
+          MY_SECRET: ${{ secrets.MY_SECRET }}  
+        run: |
+          if [ -n "$MY_SECRET" ]; then
+            echo "Secret is available"
+          else
+            echo "Secret is missing"
+          fi      
+
+      - name: Check GitHub context
+        run: echo "Repository name is ${{ github.repository }}"   
+
+      - name: Check branch name
+        run: echo "Branch name is ${{ github.ref_name }}"  
+
+      - name: Check event name
+        run: echo "Event name is ${{ github.event_name }}"    
+
+      - name: Check GitHub actor
+        run: echo "Workflow triggered by ${{ github.actor }}"
+
+      - name: Check commit SHA
+        run: echo "Commit ID is ${{ github.sha }}"
+
+      - name: Check wrokflow name
+        run: echo "Workflow name is ${{ github.workflow }}"  
+
+      - name: Check job ID
+        run: echo "Job ID is ${{ github.job }}"
+
+      - name: Check rum number
+        run: echo "Workflow run number is ${{ github.run_number }}"
+
+      - name: Check run ID
+        run: echo "Workflow run number is ${{ github.run_id }}"
+        
+      - name: Check repository owner
+        run: echo "Repository owner is ${{ github.repository_owner }}"
+
+      - name: Check head ref
+        run: echo "Source branch is ${{ github.head_ref }}"
+
+      - name: Check base ref
+        run: echo "Target branch is ${{ github.base_ref }}"
+
+
   second-job:
     runs-on: ubuntu-latest
-
+    needs: first-job
+    if: ${{ always() && needs.first-job.result == 'failure' }}
     steps:
       - name: First step
         run: echo "This is the second job"
 
       - name: Second step
         run: ls        
+
+
