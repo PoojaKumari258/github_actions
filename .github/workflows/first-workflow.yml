@@ -66,7 +66,9 @@ jobs:
       - name: Check run ID
         run: echo "Workflow run number is ${{ github.run_id }}"
         
-
+      - name: Check repository owner
+        run: echo "Repository owner is ${{ github.repository_owner }}"
+          
 
 
 
