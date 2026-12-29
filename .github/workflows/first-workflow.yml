@@ -60,6 +60,13 @@ jobs:
       - name: Check job ID
         run: echo "Job ID is ${{ github.job }}"
 
+      - name: Check rum number
+        run: echo "Workflow run number is ${{ github.run_number }}"
+
+
+
+
+
 
   # second-job:
   #   runs-on: ubuntu-latest
