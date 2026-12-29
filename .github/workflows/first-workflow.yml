@@ -39,6 +39,9 @@ jobs:
             echo "Secret is missing"
           fi      
 
+      - name: Check GitHub context
+        run: echo "Repository name is ${{ github.repository }}"     
+
   second-job:
     runs-on: ubuntu-latest
 
