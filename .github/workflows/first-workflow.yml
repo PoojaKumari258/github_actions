@@ -50,14 +50,18 @@ jobs:
 
       - name: Check GitHub actor
         run: echo "Workflow triggered by ${{ github.actor }}"
-  second-job:
-    runs-on: ubuntu-latest
 
-    steps:
-      - name: First step
-        run: echo "This is the second job"
+      - name: Check commit SHA
+        run: echo "Commit ID is ${{ github.sha }}"
 
-      - name: Second step
-        run: ls        
+  # second-job:
+  #   runs-on: ubuntu-latest
+
+  #   steps:
+  #     - name: First step
+  #       run: echo "This is the second job"
+
+  #     - name: Second step
+  #       run: ls        
 
 
