@@ -76,17 +76,14 @@ jobs:
         run: echo "Target branch is ${{ github.base_ref }}"
 
 
+  second-job:
+    runs-on: ubuntu-latest
 
+    steps:
+      - name: First step
+        run: echo "This is the second job"
 
-
-  # second-job:
-  #   runs-on: ubuntu-latest
-
-  #   steps:
-  #     - name: First step
-  #       run: echo "This is the second job"
-
-  #     - name: Second step
-  #       run: ls        
+      - name: Second step
+        run: ls        
 
 
