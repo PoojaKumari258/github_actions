@@ -43,7 +43,10 @@ jobs:
         run: echo "Repository name is ${{ github.repository }}"   
 
       - name: Check branch name
-        run: echo "Branch name is ${{ github.ref_name }}"    
+        run: echo "Branch name is ${{ github.ref_name }}"  
+
+      - name: Check event name
+        run: echo "Event name is ${{ github.event_name }}"    
 
   second-job:
     runs-on: ubuntu-latest
