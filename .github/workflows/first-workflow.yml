@@ -40,7 +40,10 @@ jobs:
           fi      
 
       - name: Check GitHub context
-        run: echo "Repository name is ${{ github.repository }}"     
+        run: echo "Repository name is ${{ github.repository }}"   
+
+      - name: Check branch name
+        run: echo "Branch name is ${{ github.ref_name }}"    
 
   second-job:
     runs-on: ubuntu-latest
