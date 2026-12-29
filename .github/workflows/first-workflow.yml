@@ -36,6 +36,5 @@ jobs:
       - name: Second step
         run: ls        
 
-    steps:
       - name: Print environment variable
         run: echo "Hello, $MY_NAME"
