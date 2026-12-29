@@ -57,6 +57,10 @@ jobs:
       - name: Check wrokflow name
         run: echo "Workflow name is ${{ github.workflow }}"  
 
+      - name: Check job ID
+        run: echo "Job ID is ${{ github.job }}"
+
+
   # second-job:
   #   runs-on: ubuntu-latest
 
