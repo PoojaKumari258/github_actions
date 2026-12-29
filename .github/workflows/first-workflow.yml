@@ -16,8 +16,8 @@ jobs:
       - name: First step
         run: echo "This is the first job"
 
-      - name: Intentionally fail
-        run: exit 1  
+      # - name: Intentionally fail
+      #   run: exit 1  
   
       - name: Second step
         run: pwd
