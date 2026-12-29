@@ -63,7 +63,9 @@ jobs:
       - name: Check rum number
         run: echo "Workflow run number is ${{ github.run_number }}"
 
-
+      - name: Check run ID
+        run: echo "Workflow run number is ${{ github.run_id }}"
+        
 
 
 
